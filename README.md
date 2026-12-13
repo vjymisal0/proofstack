@@ -1,5 +1,7 @@
 # ProofStack
 
+[Open the live app](https://proofstack-vjm.amplify.app/) · [See the build record](docs/amplify.md)
+
 A portfolio builder for contributors who want to show what changed, why it mattered and where the work was merged. Built for **AWS Amplify Your Ideas** in **Personal Expression** (`#personal-expression`).
 
 ![ProofStack showing a keyboard accessibility fix and its source](docs/portfolio.png)
@@ -35,7 +37,7 @@ Edits are local to this browser. A share URL contains public identifiers and any
 
 ### Deployment
 
-The [AWS Agent Toolkit build record](docs/amplify.md) covers skill installation, settings and verification. Amplify Gen 3 builds the static Vite site from `amplify.jsonc` using Node 24. The design targets the free Basic plan without paid APIs, a server or a database. Check current [Amplify allowances](https://aws.amazon.com/amplify/pricing/) before deployment.
+The [AWS Agent Toolkit build record](docs/amplify.md) covers skill installation, settings and verification. The published site uses a prebuilt Vite bundle on Amplify Gen 3. The repository also includes `amplify.jsonc` for source builds on Node 24. The design targets the free Basic plan without paid APIs, a server or a database. Check current [Amplify allowances](https://aws.amazon.com/amplify/pricing/) before deployment.
 
 ### Licence
 
