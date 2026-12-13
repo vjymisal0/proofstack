@@ -1,6 +1,6 @@
 # ProofStack
 
-[Open the live app](https://proofstack-vjm.amplify.app/) · [See the build record](docs/amplify.md)
+[Open the live app](https://proofstack-vjm.amplify.app/) · [Watch the 90-second demo](https://youtu.be/wt8vGGrgot0) · [See the build record](docs/amplify.md)
 
 A portfolio builder for contributors who want to show what changed, why it mattered and where the work was merged. Built for **AWS Amplify Your Ideas** in **Personal Expression** (`#personal-expression`).
 
