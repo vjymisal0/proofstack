@@ -1,0 +1,233 @@
+[
+  {
+    "url": "https://github.com/elastic/elasticsearch/pull/157063",
+    "title": "Fix _field_caps with types query parameter returning objects/nested types",
+    "merged": "2026-12-11T19:50:56Z",
+    "commits": 100,
+    "additions": 79,
+    "deletions": 0,
+    "count": 3,
+    "files": [
+      "docs/changelog/157063.yaml",
+      "server/src/main/java/org/elasticsearch/action/fieldcaps/FieldCapabilitiesFetcher.java",
+      "server/src/test/java/org/elasticsearch/action/fieldcaps/FieldCapabilitiesFilterTests.java"
+    ],
+    "headline": "Respect field types in search results",
+    "problem": "Filtering field capabilities by type could still return unrequested parent objects.",
+    "change": "Apply the same type filter to object and nested parents before adding them to the response.",
+    "result": "Callers receive only the field types they requested."
+  },
+  {
+    "url": "https://github.com/Automattic/studio/pull/5913",
+    "title": "Load only the active CLI translation catalog",
+    "merged": "2026-12-03T07:43:58Z",
+    "commits": 31,
+    "additions": 49,
+    "deletions": 19,
+    "count": 8,
+    "files": [
+      "apps/cli/lib/i18n.ts",
+      "apps/studio/src/lib/locale-node.ts",
+      "apps/studio/src/lib/tests/locale.test.ts",
+      "apps/ui/src/app/apply-user-preferences.ts",
+      "packages/common/lib/locale-data-async.ts",
+      "packages/common/lib/locale-data.ts",
+      "packages/common/lib/locale.ts",
+      "packages/common/lib/tests/locale.test.ts"
+    ],
+    "headline": "Load only the active translation catalog",
+    "problem": "Every CLI command loaded 21 translation catalogs, even when running in English.",
+    "change": "Split the catalogs and load only the selected locale. Skip catalog loading entirely for English.",
+    "result": "On Windows, the English version check loaded 1.18 MB of JavaScript, down from 4.96 MB in the comparison build."
+  },
+  {
+    "url": "https://github.com/securo-finance/securo/pull/2011",
+    "title": "fix(forecast): deduplicate twice-monthly payroll",
+    "merged": "2026-11-28T18:13:43Z",
+    "commits": 1,
+    "additions": 116,
+    "deletions": 3,
+    "count": 2,
+    "files": [
+      "backend/app/services/cashflow_forecast_service.py",
+      "backend/tests/test_cashflow_forecast.py"
+    ],
+    "headline": "Prevent duplicate payroll forecasts",
+    "problem": "Two scheduled paydays could also appear as a detected biweekly pattern.",
+    "change": "Compare past deposits to both manual schedules before counting the detected pattern.",
+    "result": "Forecasts can keep the manual schedule without counting the same income twice."
+  },
+  {
+    "url": "https://github.com/Vuepic/vue-datepicker/pull/1289",
+    "title": "fix: update-month-year event not emitted when navigating to January",
+    "merged": "2026-11-23T17:01:02Z",
+    "commits": 1,
+    "additions": 16,
+    "deletions": 1,
+    "count": 2,
+    "files": [
+      "packages/lib/src/VueDatePicker/__tests__/TestSuite_1.spec.ts",
+      "packages/lib/src/VueDatePicker/components/DatePicker/useDatePicker.ts"
+    ],
+    "headline": "Make January count in the date picker",
+    "problem": "The calendar skipped its month-change event every January because the first month has index zero.",
+    "change": "Check for a missing month explicitly and test navigation across the year boundary.",
+    "result": "Applications listening for month changes can track January too."
+  },
+  {
+    "url": "https://github.com/keploy/keploy/pull/4557",
+    "title": "fix(cli): propagate errors from utility commands to exit non-zero on failure",
+    "merged": "2026-11-22T08:08:23Z",
+    "commits": 20,
+    "additions": 256,
+    "deletions": 68,
+    "count": 10,
+    "files": [
+      "cli/contract.go",
+      "cli/diff.go",
+      "cli/export.go",
+      "cli/import.go",
+      "cli/normalise.go",
+      "cli/report.go",
+      "cli/sanitize.go",
+      "cli/templatize.go",
+      "cli/tools_commands_test.go",
+      "cli/update.go"
+    ],
+    "headline": "Report command failures to automation",
+    "problem": "Some command handlers logged errors but returned success to the shell.",
+    "change": "Return service lookup and execution errors through the command handlers.",
+    "result": "Calling scripts can detect a failed step from its exit status."
+  },
+  {
+    "url": "https://github.com/ipfs/aegir/pull/1989",
+    "title": "feat: add --ordered option to run command",
+    "merged": "2026-11-20T16:27:37Z",
+    "commits": 4,
+    "additions": 61,
+    "deletions": 6,
+    "count": 6,
+    "files": [
+      "src/cmds/run.js",
+      "src/config/user.js",
+      "src/run.js",
+      "src/types.ts",
+      "src/utils.js",
+      "test/run.js"
+    ],
+    "headline": "Let independent scripts run in parallel",
+    "problem": "A script could be waiting for sibling projects while a concurrency slot sat idle.",
+    "change": "Add an ordered option to the run command and keep the existing order as the default.",
+    "result": "Independent projects can opt into using the next available slot."
+  },
+  {
+    "url": "https://github.com/reflex-dev/reflex/pull/7936",
+    "title": "fix(events): link explicit handler errors to documentation",
+    "merged": "2026-11-19T15:35:54Z",
+    "commits": 1,
+    "additions": 28,
+    "deletions": 10,
+    "count": 4,
+    "files": [
+      "docs/events/events_overview.md",
+      "packages/reflex-base/news/+explicit-event-handlers-docs-link.bugfix.md",
+      "packages/reflex-base/src/reflex_base/event/__init__.py",
+      "tests/units/test_state.py"
+    ],
+    "headline": "Connect event errors to the right guide",
+    "problem": "A handler error explained the decorator but left developers to find the configuration guide.",
+    "change": "Add a dedicated section and link the shared error message to it.",
+    "result": "Developers can open the relevant configuration instructions directly from the error."
+  },
+  {
+    "url": "https://github.com/payloadcms/payload/pull/18770",
+    "title": "ci: scope notify-next-canary concurrency to each PR",
+    "merged": "2026-11-18T21:33:36Z",
+    "commits": 8,
+    "additions": 3,
+    "deletions": 1,
+    "count": 1,
+    "files": [".github/workflows/notify-next-canary.yml"],
+    "headline": "Separate canary runs by pull request",
+    "problem": "Unrelated changes shared a concurrency group and could cancel each other.",
+    "change": "Use the pull request number in the workflow group key.",
+    "result": "Repeat pushes can replace older runs without affecting other pull requests."
+  },
+  {
+    "url": "https://github.com/strapi/strapi/pull/28158",
+    "title": "fix(color-picker): typed values with parentheses break the admin styles",
+    "merged": "2026-11-17T14:45:27Z",
+    "commits": 14,
+    "additions": 156,
+    "deletions": 9,
+    "count": 3,
+    "files": [
+      "docs/docs/packages/plugins/color-picker/index.md",
+      "packages/plugins/color-picker/admin/src/components/ColorPickerInput.tsx",
+      "packages/plugins/color-picker/admin/src/components/tests/ColorPickerInput.test.tsx"
+    ],
+    "headline": "Isolate invalid color previews",
+    "problem": "A malformed color value could affect styling across the admin interface.",
+    "change": "Move the preview into an inline style and validate hex characters while still allowing partial input.",
+    "result": "An unfinished edit stays local to the color picker."
+  },
+  {
+    "url": "https://github.com/supabase/mcp/pull/396",
+    "title": "docs(list_tables): clarify schemas default and [] for all schemas",
+    "merged": "2026-11-13T09:00:07Z",
+    "commits": 8,
+    "additions": 3,
+    "deletions": 1,
+    "count": 1,
+    "files": [
+      "packages/mcp-server-supabase/src/tools/database-operation-tools.ts"
+    ],
+    "headline": "Clarify the default schema selection",
+    "problem": "The tool description promised all schemas while the default queried only public.",
+    "change": "Document what happens when the caller omits the parameter or passes an empty list.",
+    "result": "Callers can distinguish the default selection from an explicit request for all schemas."
+  },
+  {
+    "url": "https://github.com/grafana/grafana/pull/130607",
+    "title": "Dashboard: Restore keyboard focus to an adjacent panel after deleting a panel",
+    "merged": "2026-11-02T13:02:43Z",
+    "commits": 8,
+    "additions": 524,
+    "deletions": 106,
+    "count": 10,
+    "files": [
+      "public/app/features/dashboard-scene/scene/PanelMenuBehavior.test.tsx",
+      "public/app/features/dashboard-scene/scene/PanelMenuBehavior.tsx",
+      "public/app/features/dashboard-scene/scene/keyboardShortcuts.test.ts",
+      "public/app/features/dashboard-scene/scene/keyboardShortcuts.ts",
+      "public/app/features/dashboard-scene/scene/layout-auto-grid/AutoGridLayoutManager.tsx",
+      "public/app/features/dashboard-scene/scene/layout-default/DefaultGridLayoutManager.tsx",
+      "public/app/features/dashboard-scene/scene/layouts-shared/removePanelFocus.test.tsx",
+      "public/app/features/dashboard-scene/scene/layouts-shared/utils.test.ts",
+      "public/app/features/dashboard-scene/scene/layouts-shared/utils.test.tsx",
+      "public/app/features/dashboard-scene/scene/layouts-shared/utils.ts"
+    ],
+    "headline": "Keep keyboard focus after panel removal",
+    "problem": "Deleting a dashboard panel sent keyboard and screen reader users back to the top of the page.",
+    "change": "Find the adjacent panel before changing the layout, then focus it after the dashboard renders. Tests check the focused title on a rendered dashboard.",
+    "result": "Keyboard users can continue editing from a nearby panel."
+  },
+  {
+    "url": "https://github.com/lit/lit/pull/5375",
+    "title": "Make asyncAppend generic",
+    "merged": "2026-10-22T17:53:29Z",
+    "commits": 2,
+    "additions": 29,
+    "deletions": 1,
+    "count": 3,
+    "files": [
+      ".changeset/gentle-dryers-jam.md",
+      "packages/lit-html/src/directives/async-append.ts",
+      "packages/lit-html/src/test/directives/types_are_inferrable_test.ts"
+    ],
+    "headline": "Preserve types through async mapping",
+    "problem": "The mapper received an unknown type even when the iterable declared its element type.",
+    "change": "Carry the generic element type through the asyncAppend callback signature.",
+    "result": "Strict TypeScript callers get a typed element inside the mapper."
+  }
+]

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env*
+.secrets/
+.amplify/
+*.log
+.DS_Store
+coverage/
