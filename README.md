@@ -23,7 +23,7 @@ npm test
 npm run dev
 ```
 
-Run `npm run build` followed by `npm run preview` to inspect the production bundle. Unit tests use the built-in Node test runner. The browser needs a network connection for imports and fresh checks.
+Run `npm run build` followed by `npm run preview` to inspect the production bundle. Unit tests use the built-in Node test runner. GitHub Actions runs the audit, tests and build on every pull request and on `main`. The browser needs a network connection for imports and fresh checks.
 
 ### How the evidence works
 
@@ -37,7 +37,7 @@ Edits are local to this browser. A share URL contains public identifiers and any
 
 ### Deployment
 
-The [AWS Agent Toolkit build record](docs/amplify.md) covers skill installation, settings and verification. The published site uses a prebuilt Vite bundle on Amplify Gen 3. The repository also includes `amplify.jsonc` for source builds on Node 24. The design targets the free Basic plan without paid APIs, a server or a database. Check current [Amplify allowances](https://aws.amazon.com/amplify/pricing/) before deployment.
+The [AWS Agent Toolkit build record](docs/amplify.md) covers skill installation, settings and verification. The published site uses a prebuilt Vite bundle on Amplify Gen 3. Merging to `main` does not publish it: a new release is a manual upload, made after the checks pass. The repository also includes `amplify.jsonc` for source builds on Node 24. The design targets the free Basic plan without paid APIs, a server or a database. Check current [Amplify allowances](https://aws.amazon.com/amplify/pricing/) before deployment.
 
 ### Licence
 
